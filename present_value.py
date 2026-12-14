@@ -32,3 +32,9 @@ if __name__ == "__main__":
     print(f"Discrete PV (r={r:.2%}):   ${pv:,.2f}")
     print(f"Continuous PV:             ${pv_cont:,.2f}")
     print(f"Approx d(PV)/dr:           ${dpv_dr:,.2f} per 1.00 (or ${dpv_dr * 0.01:,.2f} per +1% rate)")
+	    # Practice catching a ValueError with an invalid rate (-1.5)
+    try:
+        bad_pv = present_value_discrete(flows, -1.5)
+        print(f"Bad PV: ${bad_pv:,.2f}")
+    except ValueError as e:
+        print(f"Caught expected error: {e}")
